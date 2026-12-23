@@ -1,0 +1,22 @@
+name: Publish Markdown to Prosper Social
+description: Send Markdown files to Prosper Social as article or newsletter drafts. Nothing is published automatically.
+author: Prosper Social
+branding:
+  icon: send
+  color: blue
+inputs:
+  api-key:
+    description: Prosper Social API key, created in Studio › API with the "Brouillons seulement" (drafts only) choice. Store it as a secret.
+    required: true
+  files:
+    description: Markdown files to send, one path per line. Nothing happens when it is empty.
+    required: true
+  category:
+    description: Category used when a file does not set its own.
+    required: false
+outputs:
+  drafts:
+    description: JSON list of the drafts created, each with "file", "id" and "title".
+runs:
+  using: node24
+  main: index.js
